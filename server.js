@@ -1,4 +1,5 @@
 const express = require('express');
+const { connectDB } = require('./config/database');
 require('dotenv').config();
 
 const server = express();
@@ -7,9 +8,10 @@ server.get('/', function(req, res) {
     res.status(200).json('ok');
 });
 
-function startServer()
+async function startServer()
 {
     try {
+        await connectDB();
         const EXPRESS_PORT = process.env.EXPRESS_PORT;
         server.listen(EXPRESS_PORT, function() {
             console.log(`Serveur lancé sur http://localhost:${EXPRESS_PORT}`);
