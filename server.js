@@ -8,6 +8,22 @@ server.get('/', function(req, res) {
     res.status(200).json('ok');
 });
 
+server.get('/health', async function(req, res) {
+    
+    const health = {
+        uptime: process.uptime(),
+        status: 'OK',
+        timestamp: new Date(Date.now()).toLocaleTimeString('fr-FR')
+    }
+    
+    try {
+        res.send(health)
+    } catch (error) {
+        health.status = error;
+        res.status(503).send();
+    }
+});
+
 server.use(function(req, res) {
     return res.status(404).send('<h1>Erreur 404</h1>');
 });
