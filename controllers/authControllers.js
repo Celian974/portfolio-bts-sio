@@ -25,7 +25,12 @@ async function login(req, res)
         if (!passwordMatch) {
             return res.status(400).json('Identifiants incorrects.');
         }
-        
+
+        req.session.admin = {
+            id: admin._id,
+            username: admin.username
+        }
+
         return res.status(200).send(`Bienvenue ${admin.username}`);
 
     } catch (error) {
@@ -37,4 +42,20 @@ async function login(req, res)
     }
 }
 
-module.exports = {login};
+function logout(req, res)
+{
+    return req.session.destroy(function(error) {
+        if (error) {
+            console.error('Erreur lors de la déconnexion :', error);
+            return res.status(500).send('Erreur lors de la déconnexion');
+        } else {
+            res.clearCookie('connect.sid');
+            return res.send('Déconnecté');
+        } 
+    });
+}
+
+module.exports = {
+    login,
+    logout
+};
