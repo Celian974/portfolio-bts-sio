@@ -8,6 +8,10 @@ server.get('/', function(req, res) {
     res.status(200).json('ok');
 });
 
+server.use(function(req, res) {
+    return res.status(404).send('<h1>Erreur 404</h1>');
+});
+
 async function startServer()
 {
     try {
