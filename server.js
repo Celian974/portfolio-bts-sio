@@ -1,4 +1,6 @@
 const express = require('express');
+const session = require('express-session');
+const {MongoStore} = require('connect-mongo');
 const {connectDB} = require('./config/database');
 const {createAdmin} = require('./utils/createAdmin');
 require('dotenv').config();
@@ -7,6 +9,19 @@ const server = express();
 
 server.use(express.json());
 server.use(express.urlencoded({extended: false}));
+server.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    store: MongoStore.create({
+        mongoUrl: process.env.MONGO_URI
+    }),
+    cookie: {
+        secure: process.env.NODE_ENV === 'production',
+        httpOnly: true,
+        sameSite: 'strict'
+    }
+}));
 
 server.get('/', function(req, res) {
     res.status(200).json('ok');
@@ -47,7 +62,7 @@ async function startServer()
         server.listen(EXPRESS_PORT, function() {
             console.log(`Serveur lancé sur http://localhost:${EXPRESS_PORT}`);
         });
-        
+
     } catch (error) {
         console.error('Erreur lors du lancement du server :', error);
         process.exit(1);
