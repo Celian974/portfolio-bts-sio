@@ -1,7 +1,7 @@
 async function renderDashboard(req, res)
 {
     try {
-        return res.render('dashboard', {
+        return res.render('private/dashboard', {
             pageTitle: 'Tableau de bord'
         });
     } catch (error) {
@@ -12,12 +12,20 @@ async function renderDashboard(req, res)
 
 function renderLogin(req, res)
 {
-    return res.render('login', {
+    return res.render('public/login', {
         pageTitle: 'Connexion'
+    });
+}
+
+function renderSkills(req, res)
+{
+    return res.render('public/skills', {
+        pageTitle: 'Mes compétences'
     });
 }
 
 module.exports = {
     renderDashboard,
-    renderLogin
+    renderLogin,
+    renderSkills
 }
