@@ -35,7 +35,23 @@
             <button type="submit">Enregistrer</button>
 
         </form>
+
+        <% if (success.length > 0) { %>
+            <span class="flash-message" role="status"><%= success[0] %></span>
+        <% } %>
+
+        <% if (error.length > 0) { %>
+            <span class="flash-message" role="alert"><%= error[0] %></span>
+        <% } %>
+
     </main>
-    
 </body>
+
+<script>
+    document.querySelectorAll('.flash-message').forEach(function(message) {
+        window.setTimeout(function() {
+            message.remove();
+        }, 3000);
+    });
+</script>
 </html>
