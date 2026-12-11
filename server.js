@@ -57,6 +57,9 @@ server.get('/health', async function(req, res) {
 const authRoutes = require('./routes/authRoutes');
 server.use(authRoutes);
 
+const projectRoutes = require('./routes/projectRoutes');
+server.use(projectRoutes);
+
 const renderRoutes = require('./routes/renderRoutes');
 server.use(renderRoutes);
 
