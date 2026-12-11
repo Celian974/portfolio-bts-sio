@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/head') %>
+<body>
+    <main>
+        <form id="login-form" action="/login" method="post">
+            <div>
+                <h1>Connexion</h1>
+            </div>
+
+            <div>
+                <label for="username">Nom d'utilisateur</label>
+                <input type="text" name="username" placeholder="ex: JohnDoe789" required>
+            </div>
+
+            <div>
+                <label for="password">Mot de passe</label>
+                <input type="password" name="password" placeholder="⏺⏺⏺⏺⏺⏺⏺⏺" required>
+            </div>
+
+            <button type="submit">Se connecter</button>
+        </form>
+
+        <% if (error.length > 0) { %>
+            <p id="error-field"><%= error[0] %></p>
+        <% } %>
+
+    </main>
+</body>
+<script>
+    const loginForm = document.getElementById('login-form');
+    const formInputs = loginForm.querySelectorAll('input');
+    const errorField = document.getElementById('error-field');
+
+    formInputs.forEach(function(input) {
+        input.addEventListener('input', function() {
+            errorField.textContent = '';
+        });
+    });
+</script>
+
+</html>

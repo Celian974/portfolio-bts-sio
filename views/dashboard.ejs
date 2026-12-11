@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/head') %>
+<body>
+    <header>
+        <div>
+            <h1>Tableau de bord</h1>
+            <form action="/logout" method="post">
+                <button type="submit">Déconnexion</button>
+            </form>
+        </div>
+    </header>
+
+    <p>tableau de bord</p>
+</body>
+
+<script>
+    window.addEventListener('pageshow', function(event) {
+        if (event.persisted) {
+            window.location.reload();
+        }
+    });
+</script>
+
+</html>
