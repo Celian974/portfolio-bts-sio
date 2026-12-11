@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
-<%- include('partials/head') %>
+<%- include('../partials/head') %>
 <body>
     <header>
         <div>
@@ -8,10 +8,50 @@
             <form action="/logout" method="post">
                 <button type="submit">Déconnexion</button>
             </form>
+            <form action="/admin/dashboard/add-project">
+                <button>+ Projet</button>
+            </form>
         </div>
     </header>
 
-    <p>tableau de bord</p>
+    <main>
+        <div>
+            <% if (projects.length > 0) { %>
+                <% projects.forEach(function(project) { %>
+                    <div>
+                        <div>
+                            <label>Nom</label>
+                            <span><%= project.name %></span>
+                        </div>
+
+                        <div>
+                            <label>Période</label>
+                            <div>
+                                <span><%= new Date(project.start_date).toLocaleDateString('fr-FR') %></span>
+                                <span>-</span>
+                                <% if (project.end_date !== null) { %> 
+                                    <span><%= new Date(project.end_date).toLocaleDateString('fr-FR') %></span>
+                                <% } else { %>
+                                    <span>En cours</span>
+                                <% } %>        
+                            </div>
+                        </div>
+
+                        <div>
+                            <form action="">
+                                <button type="submit">Modifier</button>
+                            </form>
+
+                            <form action="" method="post">
+                                <button type="submit">Supprimer</button>
+                            </form>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } %>
+        </div>
+    </main>
+
 </body>
 
 <script>
