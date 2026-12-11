@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const Project = require("../models/Project");
 
 async function addProject(req, res)
@@ -19,7 +20,7 @@ async function addProject(req, res)
         const existingProject = await Project.findOne({name});
 
         if (existingProject) {
-            req.flash('error', 'Ce project existe déjà.');
+            req.flash('error', 'Ce projet existe déjà.');
             return res.redirect('/admin/dashboard/add-project');
         }
 
@@ -42,13 +43,40 @@ async function addProject(req, res)
 
         req.flash('success', 'Projet ajouté avec succès.');
         return res.redirect('/admin/dashboard');
-        
+
     } catch (error) {
         console.error('Erreur lors de l\'ajout du projet :', error);
         return res.status(500).send('Erreur lors de l\'ajout du projet.');
     }
 }
 
+async function deleteProject(req, res)
+{
+    try {
+        const projectId = req.params.id;
+
+        if (!mongoose.Types.ObjectId.isValid(projectId)) {
+            req.flash('error', 'Le format d\'identifiant est invalide.');
+            return res.redirect('/admin/dashboard');
+        }
+
+        const deletedProject = await Project.findByIdAndDelete(projectId);
+
+        if (!deletedProject) {
+            req.flash('error', 'Projet non trouvé.');
+            return res.redirect('/admin/dashboard');
+        }
+
+        req.flash('success', 'Projet supprimé avec succès.');
+        return res.redirect('/admin/dashboard');
+    } catch (error) {
+        console.error('Erreur lors de la suppression du projet :', error);
+        req.flash('error', 'Erreur lors de la suppresion du projet.');
+        return res.redirect('/admin/dashboard');
+    }
+}
+
 module.exports = {
-    addProject
+    addProject,
+    deleteProject
 }
