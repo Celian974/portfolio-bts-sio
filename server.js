@@ -1,5 +1,7 @@
 const express = require('express');
 const session = require('express-session');
+const flash = require('connect-flash');
+const path = require('path');
 const {MongoStore} = require('connect-mongo');
 const {connectDB} = require('./config/database');
 const {createAdmin} = require('./utils/createAdmin');
@@ -22,6 +24,14 @@ server.use(session({
         sameSite: 'strict'
     }
 }));
+server.use(flash());
+server.use(function(req, res, next) {
+    res.locals.error = req.flash('error');
+    res.locals.success = req.flash('success');
+    next();
+});
+server.set('view engine', 'ejs');
+server.set('views', path.join(__dirname, 'views'));
 
 server.get('/', function(req, res) {
     res.status(200).json('ok');
@@ -45,6 +55,9 @@ server.get('/health', async function(req, res) {
 
 const authRoutes = require('./routes/authRoutes');
 server.use(authRoutes);
+
+const renderRoutes = require('./routes/renderRoutes');
+server.use(renderRoutes);
 
 server.use(function(req, res) {
     return res.status(404).send('<h1>Erreur 404</h1>');
