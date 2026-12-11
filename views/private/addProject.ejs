@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<%- include('../partials/head') %>
+<body>
+
+    <main>
+        <form action="/api/projects/add" method="post">
+            <div>
+                <h1>Nouveau projet</h1>
+            </div>
+
+            <div>
+                <label for="name">Nom du projet <span>*</span></label>
+                <input type="text" name="name" placeholder="ex: Portfolio" required>
+            </div>
+
+            <div>
+                <label for="context">Contexte <span>*</span></label>
+                <input type="text" name="context" placeholder="ex: Projet personnel" required>
+            </div>
+
+            <div>
+                <label for="technologies">Technologies utilisées <span>*</span></label>
+                <input type="text" name="technologies" placeholder="ex: HTML, CSS, JavaScript">
+            </div>
+
+            <div>
+                <label for="start_date">Date de début <span>*</span></label>
+                <input type="date" name="start_date" required>
+
+                <label for="end_date">Date de fin</label>
+                <input type="date" name="end_date">
+            </div>
+
+            <button type="submit">Enregistrer</button>
+
+        </form>
+    </main>
+    
+</body>
+</html>
