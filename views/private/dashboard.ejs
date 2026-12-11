@@ -42,24 +42,53 @@
                                 <button type="submit">Modifier</button>
                             </form>
 
-                            <form action="" method="post">
-                                <button type="submit">Supprimer</button>
+                            <form class="delete-project-form" action="/api/projects/delete/<%= project._id %>" method="post">
+                                <button class="delete-project-btn" type="submit">Supprimer</button>
                             </form>
                         </div>
                     </div>
                 <% }) %>
             <% } %>
         </div>
+
+        <% if (success.length > 0) { %>
+            <span class="flash-message" role="status"><%= success[0] %></span>
+        <% } %>
+
+        <% if (error.length > 0) { %>
+            <span class="flash-message" role="alert"><%= error[0] %></span>
+        <% } %>
+        
     </main>
 
 </body>
 
 <script>
+    document.querySelectorAll('.flash-message').forEach(function(message) {
+        window.setTimeout(function() {
+            message.remove();
+        }, 3000);
+    });
+
     window.addEventListener('pageshow', function(event) {
         if (event.persisted) {
             window.location.reload();
         }
     });
+
+    const deleteProjectForms = document.querySelectorAll('.delete-project-form');
+    
+    deleteProjectForms.forEach(function(form) {
+        form.addEventListener('submit', function(event) {
+            if (!confirm('Voulez-vous vraiment supprimer ce projet ?')) {
+                event.preventDefault();
+                return;
+            } else {
+                form.submit();
+            }
+        });
+    });
+
 </script>
 
 </html>
