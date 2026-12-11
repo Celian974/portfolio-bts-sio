@@ -9,6 +9,7 @@ require('dotenv').config();
 
 const server = express();
 
+server.use(express.static(path.join(__dirname, 'public')));
 server.use(express.json());
 server.use(express.urlencoded({extended: false}));
 server.use(session({
