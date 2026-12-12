@@ -22,7 +22,7 @@
         </form>
 
         <% if (error.length > 0) { %>
-            <p id="error-field"><%= error[0] %></p>
+            <span class="flash-message" role="alert""><%= error[0] %></span>
         <% } %>
 
     </main>
@@ -30,12 +30,18 @@
 <script>
     const loginForm = document.getElementById('login-form');
     const formInputs = loginForm.querySelectorAll('input');
-    const errorField = document.getElementById('error-field');
+    const flashMessage = document.querySelector('.flash-message');
 
     formInputs.forEach(function(input) {
         input.addEventListener('input', function() {
-            errorField.textContent = '';
+            flashMessage.textContent = '';
         });
+    });
+
+    document.querySelectorAll('.flash-message').forEach(function(message) {
+        window.setTimeout(function() {
+            message.remove();
+        }, 3000);
     });
 </script>
 
