@@ -7,12 +7,14 @@ async function addProject(req, res)
         const {
             name,
             context,
+            summary,
+            description,
             technologies,
             start_date,
             end_date
         } = req.body;
 
-        if (!name || !context || !technologies || !start_date) {
+        if (!name || !context || !summary || !description || !technologies || !start_date) {
             req.flash('error', 'Veuillez remplir les champs obligatoires.');
             return res.redirect('/admin/dashboard/add-project');
         }
@@ -36,6 +38,8 @@ async function addProject(req, res)
         await Project.create({
             name: name.trim(),
             context: context.trim(),
+            summary: summary.trim(),
+            description: description.trim(),
             technologies: formattedTechnologies,
             start_date: start_date,
             end_date: end_date || null

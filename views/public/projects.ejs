@@ -20,6 +20,10 @@
                         </div>
 
                         <div>
+                            <p><%= project.summary %></p>
+                        </div>
+
+                        <div>
                             <% project.technologies.forEach(function(tech) { %>
                                 <span><%= tech %></span>
                             <% }) %>
