@@ -23,6 +23,16 @@
             </div>
 
             <div>
+                <label for="summary">Résumé <span>*</span></label>
+                <textarea name="summary" rows="2" required><%= project.summary %></textarea>
+            </div>
+
+            <div>
+                <label for="description">Description <span>*</span></label>
+                <textarea name="description" rows="4" required><%= project.description %></textarea>
+            </div>
+
+            <div>
                 <label for="technologies">Technologies utilisées <span>*</span></label>
                 <input type="text" name="technologies" value="<%= project.technologies && project.technologies.length > 0 ? project.technologies.join(', ') : '' %>" required>
             </div>
