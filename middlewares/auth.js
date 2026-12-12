@@ -11,4 +11,16 @@ function checkAuth(req, res, next)
     next();
 }
 
-module.exports = {checkAuth};
+function redirectIfAuthenticated(req, res, next)
+{
+    if (req.session && req.session.admin) {
+        return res.redirect('/admin/dashboard');
+    }
+
+    next();
+}
+
+module.exports = {
+    checkAuth,
+    redirectIfAuthenticated
+};
