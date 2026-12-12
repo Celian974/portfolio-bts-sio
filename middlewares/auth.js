@@ -5,7 +5,7 @@ function checkAuth(req, res, next)
         return res.redirect('/login');
     } 
     if (!req.session.admin) {
-        req.flash('error', 'Veuillez vous connecter en tant qu\'administrateur.');
+        req.flash('error', 'Veuillez vous connecter.');
         return res.redirect('/login');
     }
     next();
