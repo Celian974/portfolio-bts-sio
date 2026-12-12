@@ -22,7 +22,8 @@ server.use(session({
     cookie: {
         secure: process.env.NODE_ENV === 'production',
         httpOnly: true,
-        sameSite: 'strict'
+        sameSite: 'strict',
+        maxAge: 15 * 60 * 1000
     }
 }));
 server.use(flash());
