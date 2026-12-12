@@ -3,37 +3,41 @@
 <%- include('../partials/head') %>
 <body>
     <main>
-        <% if (projects.length > 0) { %>
-            <% projects.forEach(function(project) { %>
-                <div>
+        <div>
+            <% if (projects.length > 0) { %>
+                <% projects.forEach(function(project) { %>
                     <div>
-                        <h2><%= project.name %></h2>
                         <div>
-                            <span><%= project.context %></span>
-                            <span><%= new Date(project.start_date).toLocaleDateString('fr-FR') %></span>
-                            <span>-</span>
-                            <% if (project.end_date !== null) { %>
-                                <span><%= new Date(project.end_date).toLocaleDateString('fr-FR') %></span>
-                            <% } else { %>
-                                <span>En cours</span>
-                            <% } %>
+                            <h2><%= project.name %></h2>
+                            <div>
+                                <span><%= project.context %></span>
+                                <span><%= new Date(project.start_date).toLocaleDateString('fr-FR') %></span>
+                                <span>-</span>
+                                <% if (project.end_date !== null) { %>
+                                    <span><%= new Date(project.end_date).toLocaleDateString('fr-FR') %></span>
+                                <% } else { %>
+                                    <span>En cours</span>
+                                <% } %>
+                            </div>
+                            
+                            <div>
+                                <p><%= project.summary %></p>
+                            </div>
+                            
+                            <div>
+                                <% project.technologies.forEach(function(tech) { %>
+                                    <span><%= tech %></span>
+                                <% }) %>
+                            </div>
+                            
                         </div>
-
-                        <div>
-                            <p><%= project.summary %></p>
-                        </div>
-
-                        <div>
-                            <% project.technologies.forEach(function(tech) { %>
-                                <span><%= tech %></span>
-                            <% }) %>
-                        </div>
-
                     </div>
-                </div>
-            <% }) %>
-
-        <% } %>
+                <% }) %>
+                
+            <% } else { %>
+                <h1>Aucun projet ajouté.</h1>
+            <% } %>
+        </div>
     </main>
 </body>
 </html>
