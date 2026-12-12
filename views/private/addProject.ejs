@@ -4,10 +4,13 @@
 <body>
 
     <main>
+        <div>
+            <form action="/admin/dashboard">
+                <button>Retour</button>
+            </form>
+            <h1>Nouveau projet</h1>
+        </div>
         <form action="/api/projects/add" method="post">
-            <div>
-                <h1>Nouveau projet</h1>
-            </div>
 
             <div>
                 <label for="name">Nom du projet <span>*</span></label>
@@ -21,7 +24,7 @@
 
             <div>
                 <label for="technologies">Technologies utilisées <span>*</span></label>
-                <input type="text" name="technologies" placeholder="ex: HTML, CSS, JavaScript">
+                <input type="text" name="technologies" placeholder="ex: HTML, CSS, JavaScript" required>
             </div>
 
             <div>
