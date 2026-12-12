@@ -16,10 +16,14 @@
   "main": "server.js",
   "scripts": {
     "dev": "nodemon server.js",
+    "dev:css": "npx @tailwindcss/cli -i ./src/css/input.css -o ./public/css/style.css --watch",
+    "build:css": "npx @tailwindcss/cli -i ./src/css/input.css -o ./public/css/style.css --minify",
     "start": "node server.js"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "@tailwindcss/cli": "^4.3.5",
+    "nodemon": "^3.1.14",
+    "tailwindcss": "^4.3.5"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
