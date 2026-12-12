@@ -52,6 +52,21 @@ function renderLogin(req, res)
     });
 }
 
+async function renderProjects(req, res)
+{
+    try {
+        const projects = await Project.find().sort({start_date: 1});
+
+        return res.render('public/projects', {
+            pageTitle: 'Mes projets',
+            projects
+        });
+    } catch (error) {
+        console.error('Erreur lors de l\'affichage des projets :', error);
+        return res.status(500).send('Erreur lors de l\'affichage des projets.');
+    }
+}
+
 function renderSkills(req, res)
 {
     return res.render('public/skills', {
@@ -64,5 +79,6 @@ module.exports = {
     renderAddProject,
     renderModifyProject,
     renderLogin,
+    renderProjects,
     renderSkills
 }
