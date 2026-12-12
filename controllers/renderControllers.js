@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const Project = require("../models/Project");
 
 async function renderDashboard(req, res)
@@ -22,6 +23,28 @@ function renderAddProject(req, res)
     });
 }
 
+async function renderModifyProject(req, res)
+{
+    try {
+        const projectId = req.params.id;
+
+        if (!mongoose.Types.ObjectId.isValid(projectId)) {
+            req.flash('error', 'Le format d\'identifiant est invalide.');
+            return res.redirect('/admin/dashboard');
+        }
+
+        const project = await Project.findById(projectId);
+
+        return res.render('private/modifyProject', {
+            pageTitle: 'Modifier le projet',
+            project
+        });
+    } catch (error) {
+        console.error('Erreur lors de l\'affichage du formulaire de modification :', error);
+        return res.status(500).send('Erreur lors de l\'affichage du formulaire de modification.');
+    }
+}
+
 function renderLogin(req, res)
 {
     return res.render('public/login', {
@@ -39,6 +62,7 @@ function renderSkills(req, res)
 module.exports = {
     renderDashboard,
     renderAddProject,
+    renderModifyProject,
     renderLogin,
     renderSkills
 }

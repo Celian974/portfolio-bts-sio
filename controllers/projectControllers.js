@@ -76,7 +76,62 @@ async function deleteProject(req, res)
     }
 }
 
+async function modifyProject(req, res)
+{
+    try {
+        const projectId = req.params.id;
+
+        if (!mongoose.Types.ObjectId.isValid(projectId)) {
+            req.flash('error', 'Le format d\'identifiant est invalide.');
+            return res.redirect('/admin/dashboard');
+        }
+
+        const {
+            name,
+            context,
+            technologies,
+            start_date,
+            end_date
+        } = req.body;
+
+        if (!name || !context || !technologies || !start_date) {
+            req.flash('error', 'Veuillez remplir les champs obligatoires.');
+            return res.redirect(`/admin/dashboard/modify-project/${projectId}`);
+        }
+
+        const formattedTechnologies = technologies
+        .split(',')
+        .map(function(technology) {
+            return technology.trim();
+        })
+        .filter(function(technology) {
+            return technology !== '';
+        });
+
+        const modifiedProject = await Project.findByIdAndUpdate(projectId, {
+            name: name.trim(),
+            context: context.trim(),
+            technologies: formattedTechnologies,
+            start_date: start_date,
+            end_date: end_date || null 
+        });
+
+        if (!modifiedProject) {
+            req.flash('error', 'Projet non trouvé.');
+            return res.redirect('/admin/dashboard');
+        }
+
+        req.flash('success', 'Projet modifié avec succès.');
+        return res.redirect('/admin/dashboard');
+    } catch (error) {
+        console.error('Erreur lors de la modification du projet :', error);
+        req.flash('error', 'Erreur lors de la modification du projet');
+        return res.redirect('/admin/dashboard');
+    }
+}
+
 module.exports = {
     addProject,
-    deleteProject
+    deleteProject,
+    modifyProject
 }
