@@ -1,30 +1,37 @@
 <!DOCTYPE html>
 <html lang="fr">
 <%- include('../partials/head') %>
-<body>
-    <main>
-        <form id="login-form" action="/login" method="post">
-            <div>
-                <h1>Connexion</h1>
-            </div>
+<body class="bg-slate-950">
 
-            <div>
-                <label for="username">Nom d'utilisateur</label>
-                <input type="text" name="username" placeholder="ex: JohnDoe789" required>
-            </div>
-
-            <div>
-                <label for="password">Mot de passe</label>
-                <input type="password" name="password" placeholder="⏺⏺⏺⏺⏺⏺⏺⏺" required>
-            </div>
-
-            <button type="submit">Se connecter</button>
-        </form>
+    <main class="min-h-screen flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0">
 
         <% if (error.length > 0) { %>
-            <span class="flash-message" role="alert""><%= error[0] %></span>
+            <div class="mb-5 flex flex-row w-full">
+                <span class="flash-message text-red-400 bg-red-500/10 border border-red-500/30 p-2 rounded-lg w-full text-center" role="alert"><%= error[0] %></span>
+            </div>
         <% } %>
 
+        <div class="bg-slate-900 w-full rounded-lg shadow md:mt-0 sm:max-w-md xl:p-0">
+            <div class="p-6 space-y-4 md:space-y-6 sm:p-8">                
+                <form id="login-form" action="/login" method="post" class="space-y-4 md:space-y-6">
+                    <h1 class="text-slate-200 text-xl font-jet font-bold leading-tight tracking-tight md:text-2xl select-none">Connexion</h1>
+                    <div>
+                        <label for="username" class="text-slate-400 block mb-2 text-sm font-medium select-none">Nom d'utilisateur</label>
+                        <input type="text" name="username" placeholder="ex: JohnDoe789" class="text-slate-200 font-jet bg-slate-950 w-full border border-transparent p-2.5 rounded-lg placeholder:text-sm outline-none focus:border-slate-800" required>
+                    </div>
+                    
+                    <div>
+                        <label for="password" class="text-slate-400 block mb-2 text-sm font-medium select-none">Mot de passe</label>
+                        <div class="bg-slate-950 w-full border border-transparent p-2.5 rounded-lg flex flex-row items-center justify-between focus-within:border-slate-800">
+                            <input type="password" name="password" id="password-input" placeholder="•••••••••••••••••" class="text-slate-200 font-jet w-10/12 outline-none" required>
+                            <i id="toggle-password-btn" class="fa-solid fa-eye text-slate-200"></i>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="text-slate-200 font-jet bg-slate-950 font-semibold w-full border border-transparent rounded-lg text-sm px-5 py-2.5 text-center outline-none select-none">Se connecter</button>
+                </form>
+            </div>
+        </div>
     </main>
 </body>
 <script>
@@ -34,15 +41,25 @@
 
     formInputs.forEach(function(input) {
         input.addEventListener('input', function() {
-            flashMessage.textContent = '';
+            flashMessage.classList.add('hidden');
         });
     });
 
-    document.querySelectorAll('.flash-message').forEach(function(message) {
-        window.setTimeout(function() {
-            message.remove();
-        }, 3000);
+    const passwordInput = document.getElementById('password-input');
+    const togglePasswordBtn = document.getElementById('toggle-password-btn');
+
+    togglePasswordBtn.addEventListener('click', function() {
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            togglePasswordBtn.classList.remove('fa-eye');
+            togglePasswordBtn.classList.add('fa-eye-slash');
+        } else {
+            passwordInput.type = 'password';
+            togglePasswordBtn.classList.remove('fa-eye-slash');
+            togglePasswordBtn.classList.add('fa-eye');
+        }
     });
+
 </script>
 
 </html>
