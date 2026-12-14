@@ -48,7 +48,20 @@ server.use(helmet({
 server.use(rateLimit({ windowMs: 15 * 60 * 1000, max: 100 }));
 server.use(express.json({ limit: '10kb' }));
 server.use(express.urlencoded({ extended: false, limit: '10kb' }));
-server.use(mongoSanitize());
+server.use(function(req, res, next) {
+    if (req.body) {
+        mongoSanitize(req.body);
+    }
+
+    if (req.params) {
+        mongoSanitize(req.params);
+    }
+
+    if (req.query) {
+        mongoSanitize(req.query);
+    }
+    next();
+});
 server.use(express.static(path.join(__dirname, 'public')));
 server.use(session({
     secret: process.env.SESSION_SECRET,
