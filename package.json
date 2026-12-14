@@ -18,6 +18,7 @@
     "dev": "nodemon server.js",
     "dev:css": "npx @tailwindcss/cli -i ./src/css/input.css -o ./public/css/style.css --watch",
     "build:css": "npx @tailwindcss/cli -i ./src/css/input.css -o ./public/css/style.css --minify",
+    "prestart": "npm run build:css",
     "start": "node server.js"
   },
   "devDependencies": {
