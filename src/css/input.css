@@ -2,18 +2,4 @@
 
 @theme {
     --font-jet: 'JetBrains Mono';
-    --animate-blink: blink 1s steps(5, start) infinite;
-    --webkit-animate-blink: blink 1s steps(5, start) infinite;
-
-    @keyframes blink {
-        to {
-            opacity: 0;
-        }
-    }
-
-    @-webkit-keyframes {
-        to {
-            opacity: 0;
-        }
-    }
 }   
