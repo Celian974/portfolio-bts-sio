@@ -10,6 +10,7 @@ async function login(req, res)
         } = req.body;
 
         if (!username || !password) {
+            console.error('Veuillez remplir les champs obligatoires.');
             req.flash('error', 'Veuillez remplir les champs obligatoires.');
             return res.redirect('/login');
         }
@@ -17,6 +18,7 @@ async function login(req, res)
         const admin = await Admin.findOne({username});
 
         if (!admin) {
+            console.error('Identifiants incorrects.');
             req.flash('error', 'Identifiants incorrects.');
             return res.redirect('/login');
         }
@@ -24,6 +26,7 @@ async function login(req, res)
         const passwordMatch = await bcrypt.compare(password, admin.password);
 
         if (!passwordMatch) {
+            console.error('Identifiants incorrects.');
             req.flash('error', 'Identifiants incorrects.');
             return res.redirect('/login');
         }
