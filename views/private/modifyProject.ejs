@@ -1,71 +1,66 @@
 <!DOCTYPE html>
 <html lang="fr">
 <%- include('../partials/head') %>
-<body>
+<body class="bg-slate-950">
 
-    <main>
-        <div>
-            <form action="/admin/dashboard">
-                <button>Retour</button>
-            </form>
-            <h1>Modifier le projet</h1>
-        </div>
-        <form id="modify-project-form" action="/api/projects/modify/<%= project._id %>" method="post">
-
-            <div>
-                <label for="name">Nom du projet <span>*</span></label>
-                <input type="text" name="name" value="<%= project.name %>" required>
-            </div>
-
-            <div>
-                <label for="context">Contexte <span>*</span></label>
-                <input type="text" name="context" value="<%= project.context %>" required>
-            </div>
-
-            <div>
-                <label for="summary">Résumé <span>*</span></label>
-                <textarea name="summary" rows="2" required><%= project.summary %></textarea>
-            </div>
-
-            <div>
-                <label for="description">Description <span>*</span></label>
-                <textarea name="description" rows="4" required><%= project.description %></textarea>
-            </div>
-
-            <div>
-                <label for="technologies">Technologies utilisées <span>*</span></label>
-                <input type="text" name="technologies" value="<%= project.technologies && project.technologies.length > 0 ? project.technologies.join(', ') : '' %>" required>
-            </div>
-
-            <div>
-                <label for="start_date">Date de début <span>*</span></label>
-                <input type="date" name="start_date" value="<%= new Date(project.start_date).toISOString().slice(0, 10) %>" required>
-
-                <label for="end_date">Date de fin</label>
-                <input type="date" value="<%= project.end_date !== null ? new Date(project.end_date).toISOString().slice(0, 10) : '' %>" name="end_date">
-            </div>
-
-            <button type="submit">Enregistrer</button>
-
-        </form>
-
-        <% if (success.length > 0) { %>
-            <span class="flash-message" role="status"><%= success[0] %></span>
-        <% } %>
-
+    <main class="min-h-dvh flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0">
         <% if (error.length > 0) { %>
-            <span class="flash-message" role="alert"><%= error[0] %></span>
+            <div class="flash-message-container px-2 py-4">
+                <span class="flash-message text-red-400 text-center font-jet bg-red-500/10 border border-red-500/30 p-2 rounded-lg w-full flex flex-row items-center justify-center gap-2" role="alert">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                    <%= error[0] %>
+                </span>
+            </div>
         <% } %>
-
+        <div class="bg-slate-900 w-full rounded-lg shadow md:mt-0 sm:max-w-md xl:p-0">
+            <div class="p-6 space-y-4 md:space-y-6 sm:p-8">
+                <form id="modify-project-form" action="/api/projects/modify/<%= project._id %>" method="post" class="space-y-4 md:space-y-6">
+                    <h1 class="text-slate-200 text-lg font-jet select-none">Modifier le projet</h1>
+                    
+                    <div>
+                        <label for="name" class="text-slate-400 block mb-2 text-sm font-medium select-none">Nom du projet <span class="text-red-400">*</span></label>
+                        <input type="text" name="name" value="<%= project.name %>" class="text-slate-200 font-jet bg-slate-950 border border-transparent w-full p-2.5 rounded-lg outline-none focus:border-slate-800 transition-all duration-150 ease-in-out" required>
+                    </div>
+                    
+                    <div>
+                        <label for="context" class="text-slate-400 block mb-2 text-sm font-medium select-none">Contexte <span class="text-red-400">*</span></label>
+                        <input type="text" name="context" value="<%= project.context %>" class="text-slate-200 font-jet bg-slate-950 border border-transparent p-2.5 w-full rounded-lg outline-none focus:border-slate-800 transition-all duration-150 ease-in-out" required>
+                    </div>
+                    
+                    <div>
+                        <label for="summary" class="text-slate-400 block mb-2 text-sm font-medium select-none">Résumé <span class="text-red-400">*</span></label>
+                        <textarea name="summary" rows="2" class="text-slate-200 font-jet bg-slate-950 border border-transparent p-2.5 w-full rounded-lg resize-none outline-none focus:border-slate-800 transition-all duration-150 ease-in-out" required><%= project.summary %></textarea>
+                    </div>
+                    
+                    <div>
+                        <label for="description" class="text-slate-400 block mb-2 text-sm font-medium select-none">Description <span class="text-red-400">*</span></label>
+                        <textarea name="description" rows="3" class="text-slate-200 font-jet bg-slate-950 border border-transparent p-2.5 w-full rounded-lg resize-none outline-none focus:border-slate-800 transition-all duration-150 ease-in-out" required><%= project.description %></textarea>
+                    </div>
+                    
+                    <div>
+                        <label for="technologies" class="text-slate-400 block mb-2 text-sm font-medium">Technologies utilisées <span class="text-red-400">*</span></label>
+                        <input type="text" name="technologies" value="<%= project.technologies && project.technologies.length > 0 ? project.technologies.join(', ') : '' %>" class="text-slate-200 font-jet bg-slate-950 border border-transparent p-2.5 w-full rounded-lg outline-none focus:border-slate-800 transition-all duration-150 ease-in-out" required>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 gap-2 md:grid-cols-2">
+                        <div class="min-w-0">
+                            <label for="start_date" class="text-slate-400 block mb-2 text-sm font-medium select-none">Date de début <span class="text-red-400">*</span></label>
+                            <input type="date" name="start_date" value="<%= new Date(project.start_date).toISOString().slice(0, 10) %>" class="text-slate-200 font-jet bg-slate-950 border border-transparent p-2.5 w-full min-w-0 max-w-full appearance-none rounded-lg outline-none focus:border-slate-800 transition-all duration-150 ease-in-out" required>
+                        </div>
+                            
+                        <div class="min-w-0">
+                            <label for="end_date" class="text-slate-400 block mb-2 text-sm font-medium select-none">Date de fin</label>
+                            <input type="date" value="<%= project.end_date !== null ? new Date(project.end_date).toISOString().slice(0, 10) : '' %>" name="end_date" class="text-slate-200 font-jet bg-slate-950 border border-transparent p-2.5 w-full min-w-0 max-w-full appearance-none rounded-lg outline-none focus:border-slate-800 transition-all duration-150 ease-in-out">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="text-slate-200 font-jet font-semibold bg-slate-950 border border-transparent w-full px-5 py-2.5 rounded-lg">Enregistrer</button>
+                </form>
+            </div>
+        </div>
     </main>
 </body>
 
-<script>
-    document.querySelectorAll('.flash-message').forEach(function(message) {
-        window.setTimeout(function() {
-            message.remove();
-        }, 3000);
-    });
+<script src="/js/modifyProject.js" defer></script>
 
-</script>
 </html>
