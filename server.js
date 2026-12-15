@@ -12,9 +12,7 @@ require('dotenv').config();
 
 const server = express();
 
-if (process.env.NODE_ENV === 'production') {
-    server.set('trust proxy', 1);
-}
+server.set('trust proxy', 1);
 
 server.use(helmet({
     contentSecurityPolicy: {
@@ -74,7 +72,7 @@ server.use(session({
     cookie: {
         secure: process.env.NODE_ENV === 'production',
         httpOnly: true,
-        sameSite: 'strict',
+        sameSite: 'lax',
         maxAge: 24 * 60 * 60 * 1000
     }
 }));
