@@ -36,7 +36,14 @@ async function login(req, res)
             username: admin.username
         }
 
-        return res.redirect('/admin/dashboard');
+        return req.session.save(function(error) {
+            if (error) {
+                console.error('Erreur lors de la sauvegarde de la session :', error);
+                req.flash('error', 'Erreur technique lors de la connexion.');
+                return res.redirect('/login');
+            }
+            return res.redirect('/admin/dashboard');
+        });
 
     } catch (error) {
         console.error('Erreur lors de la connexion :', error);
@@ -54,7 +61,7 @@ function logout(req, res)
             console.error('Erreur lors de la déconnexion :', error);
             return res.status(500).send('Erreur lors de la déconnexion');
         } else {
-            res.clearCookie('connect.sid', {path: '/'});
+            res.clearCookie('sid', {path: '/'});
             return res.redirect('/login');
         } 
     });
