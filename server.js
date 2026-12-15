@@ -12,7 +12,7 @@ require('dotenv').config();
 
 const server = express();
 
-server.set('trust proxy', 1);
+server.set('trust proxy', 2);
 
 server.use(helmet({
     contentSecurityPolicy: {
